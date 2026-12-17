@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { HeartPulse } from "lucide-react";
+import UserMenu from "./UserMenu";
 
 const links = [
   ["Home", "/"],
@@ -21,11 +22,9 @@ export default function Navbar() {
             <Link key={href} href={href} className="hover:text-teal-700">{name}</Link>
           ))}
         </div>
-        <div className="flex gap-3 text-sm font-semibold">
-          <Link href="/login" className="rounded-lg px-4 py-2 text-teal-700">Login</Link>
-          <Link href="/register" className="rounded-lg bg-teal-700 px-4 py-2 text-white">Register</Link>
-        </div>
+        <UserMenu />
       </nav>
     </header>
   );
 }
+
