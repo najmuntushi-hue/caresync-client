@@ -12,6 +12,12 @@ export default function PatientDashboard() {
   }, []);
   useEffect(() => { load(); }, [load]);
 
+  async function pay(id) {
+    try {
+      const data = await api("/api/payment/init", { method: "POST", body: JSON.stringify({ appointmentId: id }) });
+      window.location.href = data.url;
+    } catch (err) { toast.error(err.message); }
+  }
   async function act(id, action, body) {
     try {
       await api(`/api/appointments/${id}/${action}`, { method: "PATCH", body: JSON.stringify(body || {}) });
@@ -36,7 +42,7 @@ export default function PatientDashboard() {
             </div>
             <div className="flex items-center gap-3">
               <span className={`rounded px-2 py-1 ${badge[a.status] || "bg-slate-100"}`}>{a.status}</span>
-              {a.status === "Pending" && <button onClick={() => act(a._id, "cancel")} className="text-red-600">Cancel</button>}
+              {a.status === "Pending" && a.paymentStatus === "Unpaid" && <button onClick={() => pay(a._id)} className="rounded-lg bg-teal-700 px-3 py-1 text-white">Pay now</button>} {a.status === "Pending" && <button onClick={() => act(a._id, "cancel")} className="text-red-600">Cancel</button>}
               {a.status === "Completed" && !a.rating && (
                 <select defaultValue="" onChange={(e) => act(a._id, "rating", { rating: Number(e.target.value) })} className="rounded border p-1">
                   <option value="" disabled>Rate</option>
@@ -50,3 +56,4 @@ export default function PatientDashboard() {
     </section>
   );
 }
+
