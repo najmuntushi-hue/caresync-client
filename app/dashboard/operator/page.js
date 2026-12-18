@@ -50,7 +50,7 @@ export default function OperatorDashboard() {
   return (
     <section className="mx-auto max-w-4xl space-y-10 px-4 py-10">
       <div>
-        <h1 className="mb-4 text-2xl font-bold">Manage Schedule</h1>
+        <h1 className="mb-2 text-2xl font-bold">Manage Schedule</h1><a href="/dashboard/operator/analytics" className="mb-4 inline-block text-sm font-semibold text-teal-700">View earnings and analytics</a>
         <form onSubmit={addSlot} className="grid gap-3 md:grid-cols-5">
           <input name="date" type="date" required className={input} />
           <input name="start" type="time" required className={input} />
@@ -91,3 +91,4 @@ export default function OperatorDashboard() {
     </section>
   );
 }
+
