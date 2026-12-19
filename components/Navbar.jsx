@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { HeartPulse } from "lucide-react";
 import UserMenu from "./UserMenu";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   ["Home", "/"],
@@ -22,10 +23,11 @@ export default function Navbar() {
             <Link key={href} href={href} className="hover:text-teal-700">{name}</Link>
           ))}
         </div>
-        <UserMenu />
+        <div className="flex items-center gap-3"><ThemeToggle /><UserMenu /></div>
       </nav>
     </header>
   );
 }
+
 
 
