@@ -30,7 +30,7 @@ export default function PatientDashboard() {
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-10">
-      <h1 className="mb-6 text-2xl font-bold">My Appointments</h1>
+      <h1 className="mb-2 text-2xl font-bold">My Appointments</h1><a href="/dashboard/patient/payments" className="mb-6 inline-block text-sm font-semibold text-teal-700">View payment history</a>
       {appts === null && <p>Loading...</p>}
       {appts?.length === 0 && <p className="text-slate-500">No appointments yet.</p>}
       <div className="space-y-3">
@@ -56,4 +56,5 @@ export default function PatientDashboard() {
     </section>
   );
 }
+
 
