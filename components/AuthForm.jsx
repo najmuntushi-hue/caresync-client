@@ -44,7 +44,7 @@ export default function AuthForm({ register }) {
             <>
               <input name="department" required placeholder="Department, e.g. Cardiology" className={input} />
               <input name="location" required placeholder="City" className={input} />
-              <input name="clinic" required placeholder="Clinic name" className={input} />
+              <input name="clinic" required placeholder="Clinic name" className={input} /><input name="regNo" required placeholder="Medical registration number (BMDC)" className={input} />
               <input name="fee" type="number" min="0" required placeholder="Fee (BDT)" className={input} />
             </>
           )}
@@ -57,4 +57,5 @@ export default function AuthForm({ register }) {
     </form>
   );
 }
+
 

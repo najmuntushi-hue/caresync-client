@@ -38,7 +38,7 @@ export default function Profile() {
     try {
       const u = await api("/api/auth/me", {
         method: "PATCH",
-        body: JSON.stringify({ name: form.name, bio: form.bio || "", phone: form.phone || "", image: form.image || "" }),
+        body: JSON.stringify({ name: form.name, bio: form.bio || "", phone: form.phone || "", regNo: form.regNo || "", image: form.image || "" }),
       });
       const stored = JSON.parse(localStorage.getItem("caresync"));
       stored.user = { ...stored.user, name: u.name, image: u.image };
@@ -64,9 +64,11 @@ export default function Profile() {
       </div>
       <input value={form.name || ""} onChange={(e) => setForm({ ...form, name: e.target.value })} required placeholder="Name" className={input} />
       <input value={form.email} disabled className={`${input} bg-slate-100`} />
+      {form.role === "operator" && <input value={form.regNo || ""} onChange={(e) => setForm({ ...form, regNo: e.target.value })} placeholder="Medical registration number" className={input} />}
       <input value={form.phone || ""} onChange={(e) => setForm({ ...form, phone: e.target.value })} placeholder="Phone number" className={input} />
       <textarea value={form.bio || ""} onChange={(e) => setForm({ ...form, bio: e.target.value })} rows="4" placeholder="Short bio" className={input} />
       <button disabled={busy} className="w-full rounded-lg bg-teal-700 p-3 font-semibold text-white">{busy ? "Saving..." : "Save changes"}</button>
     </form>
   );
 }
+
