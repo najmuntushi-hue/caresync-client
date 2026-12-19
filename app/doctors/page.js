@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SaveButton from "@/components/SaveButton";
 
 export default async function Doctors({ searchParams }) {
   const query = await searchParams;
@@ -41,7 +42,7 @@ export default async function Doctors({ searchParams }) {
             <p className="text-sm text-slate-500">{d.department} - {d.location}</p>
             <p className="text-sm text-slate-500">{d.clinic}</p>
             <p className="my-3 font-bold text-teal-700">BDT {d.fee}</p>
-            <Link href={`/doctors/${d._id}`} className="mt-auto rounded-lg bg-teal-700 p-2 text-center text-sm font-semibold text-white">Book now</Link>
+            <div className="mt-auto flex gap-2"><Link href={`/doctors/${d._id}`} className="flex-1 rounded-lg bg-teal-700 p-2 text-center text-sm font-semibold text-white">Book now</Link><SaveButton id={d._id} /></div>
           </div>
         ))}
       </div>
@@ -52,3 +53,4 @@ export default async function Doctors({ searchParams }) {
     </section>
   );
 }
+
