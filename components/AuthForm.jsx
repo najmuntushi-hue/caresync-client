@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { toast } from "sonner";
+import GoogleButton from "./GoogleButton";
 
 export default function AuthForm({ register }) {
   const [role, setRole] = useState("patient");
@@ -52,6 +53,8 @@ export default function AuthForm({ register }) {
       <button disabled={busy} className="w-full rounded-lg bg-teal-700 p-3 font-semibold text-white">
         {busy ? "Please wait..." : register ? "Register" : "Login"}
       </button>
+      <GoogleButton />
     </form>
   );
 }
+
