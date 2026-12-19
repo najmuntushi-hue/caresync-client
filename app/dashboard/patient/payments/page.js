@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { downloadInvoice } from "@/lib/invoice";
 
 export default function Payments() {
   const [list, setList] = useState(null);
@@ -35,15 +36,16 @@ export default function Payments() {
         <div className="mt-8 rounded-xl border bg-white p-6 text-sm">
           <h2 className="mb-4 text-xl font-bold text-teal-700">CareSync Payment Receipt</h2>
           <p>Transaction ID: {selected.transactionId}</p>
-          <p>Doctor: {selected.doctorId?.name}</p>
+          <p>Doctor: {selected.doctorId?.name}</p><p>Registration no: {selected.doctorId?.regNo || "Not provided"}</p>
           <p>Patient: {selected.patientId?.name}</p>
           <p>Appointment: {selected.slotId?.date}, {selected.slotId?.start} - {selected.slotId?.end} ({selected.slotId?.mode})</p>
           <p>Consultation fee: BDT {selected.fee}</p>
           <p>Payment status: {selected.paymentStatus}</p>
           <p>Paid on: {new Date(selected.updatedAt).toLocaleString()}</p>
-          <button onClick={() => window.print()} className="mt-5 rounded-lg bg-teal-700 px-4 py-2 font-semibold text-white print:hidden">Print / Save as PDF</button>
+          <div className="mt-5 flex gap-3 print:hidden"><button onClick={() => downloadInvoice(selected)} className="rounded-lg bg-teal-700 px-4 py-2 font-semibold text-white">Download PDF invoice</button><button onClick={() => window.print()} className="rounded-lg border px-4 py-2">Print</button></div>
         </div>
       )}
     </section>
   );
 }
+
