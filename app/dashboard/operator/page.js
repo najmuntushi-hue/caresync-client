@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
 import PrescriptionForm from "@/components/PrescriptionForm";
+import SlotRow from "@/components/SlotRow";
 
 export default function OperatorDashboard() {
   const [slots, setSlots] = useState([]);
@@ -62,12 +63,7 @@ export default function OperatorDashboard() {
         </form>
         <div className="mt-4 space-y-2">
           {slots.length === 0 && <p className="text-slate-500">No open slots.</p>}
-          {slots.map((s) => (
-            <div key={s._id} className="flex items-center justify-between rounded-xl border bg-white p-3 text-sm">
-              <span>{s.date}, {s.start} - {s.end} | {s.mode} | BDT {s.fee}</span>
-              <button onClick={() => removeSlot(s._id)} className="text-red-600">Remove</button>
-            </div>
-          ))}
+          {slots.map((s) => <SlotRow key={s._id} s={s} reload={load} onRemove={removeSlot} />)}
         </div>
       </div>
       <div>
@@ -92,6 +88,7 @@ export default function OperatorDashboard() {
     </section>
   );
 }
+
 
 
 
