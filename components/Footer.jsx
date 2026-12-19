@@ -3,7 +3,7 @@ import { HeartPulse } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-300">
+    <footer className="bg-slate-900 text-slate-300 print:hidden">
       <div className="mx-auto max-w-6xl space-y-4 px-4 py-10 text-sm">
         <p className="flex items-center gap-2 text-lg font-bold text-white"><HeartPulse /> CareSync</p>
         <p>CareSync does not replace professional medical advice. In an emergency, go to the nearest hospital.</p>
@@ -22,3 +22,4 @@ export default function Footer() {
     </footer>
   );
 }
+
