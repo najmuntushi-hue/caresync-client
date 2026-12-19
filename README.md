@@ -30,3 +30,6 @@ API: https://caresync-server-y88z.onrender.com (free plan, the first request can
 3. `npm run dev` (needs the server repo running)
 
 Server repo: caresync-server
+
+## Payment
+The server integrates the SSLCommerz sandbox. While the sandbox was unreachable, the app uses a built-in payment simulation page (clearly labelled) with the same success, fail and cancel flow, transaction ids and receipts.
