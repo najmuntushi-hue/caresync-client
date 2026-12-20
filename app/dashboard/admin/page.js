@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
+import AdminUsers from "@/components/AdminUsers";
 
 export default function AdminDashboard() {
   const [overview, setOverview] = useState(null);
@@ -46,11 +47,11 @@ export default function AdminDashboard() {
             <div key={d._id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-white p-4">
               <div>
                 <p className="font-semibold">{d.name}</p>
-                <p className="text-sm text-slate-500">{d.department} - {d.location} - {d.verified ? "Verified" : "Pending"}{d.suspended ? " - Suspended" : ""}</p>
+                <p className="text-sm text-slate-500">{d.department} - {d.location} - {d.verified ? "Verified" : d.rejected ? "Rejected" : "Pending"}{d.suspended ? " - Suspended" : ""}</p>
               </div>
               <div className="flex gap-2">
                 <button onClick={() => change(d._id, "verify", "verified", !d.verified)} className={btn}>{d.verified ? "Remove verification" : "Approve"}</button>
-                <button onClick={() => change(d._id, "suspend", "suspended", !d.suspended)} className={btn}>{d.suspended ? "Reactivate" : "Suspend"}</button>
+                <button onClick={() => change(d._id, "suspend", "suspended", !d.suspended)} className={btn}>{d.suspended ? "Reactivate" : "Suspend"}</button><button onClick={() => change(d._id, "reject", "rejected", true)} className={btn}>Reject</button>
               </div>
             </div>
           ))}
@@ -70,6 +71,8 @@ export default function AdminDashboard() {
           </table>
         </div>
       </div>
+      <AdminUsers />
     </section>
   );
 }
+
