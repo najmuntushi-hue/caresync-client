@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
+import { downloadNotes } from "@/lib/notes";
 
 export default function PatientDashboard() {
   const [appts, setAppts] = useState(null);
@@ -38,7 +39,7 @@ export default function PatientDashboard() {
           <div key={a._id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-white p-4 text-sm">
             <div>
               <p className="font-semibold">{a.doctorId?.name}</p>
-              <p className="text-slate-500">{a.slotId?.date}, {a.slotId?.start} - {a.slotId?.end} | BDT {a.fee} | {a.paymentStatus}</p>{a.prescription && <p className="mt-2 whitespace-pre-wrap rounded bg-teal-50 p-2">Prescription: {a.prescription}{a.notes ? ` | Notes: ${a.notes}` : ""}</p>}
+              <p className="text-slate-500">{a.slotId?.date}, {a.slotId?.start} - {a.slotId?.end} | BDT {a.fee} | {a.paymentStatus}</p>{a.prescription && <button onClick={() => downloadNotes(a)} className="mt-2 block text-sm font-semibold text-teal-700">Download consultation notes (PDF)</button>}{a.prescription && <p className="mt-2 whitespace-pre-wrap rounded bg-teal-50 p-2">Prescription: {a.prescription}{a.notes ? ` | Notes: ${a.notes}` : ""}</p>}
             </div>
             <div className="flex items-center gap-3">
               <span className={`rounded px-2 py-1 ${badge[a.status] || "bg-slate-100"}`}>{a.status}</span>
@@ -56,6 +57,7 @@ export default function PatientDashboard() {
     </section>
   );
 }
+
 
 
 

@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { api } from "@/lib/api";
 import PrescriptionForm from "@/components/PrescriptionForm";
 import SlotRow from "@/components/SlotRow";
+import AttendanceToggle from "@/components/AttendanceToggle";
 
 export default function OperatorDashboard() {
   const [slots, setSlots] = useState([]);
@@ -75,7 +76,7 @@ export default function OperatorDashboard() {
             <div key={a._id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-white p-4 text-sm">
               <div>
                 <p className="font-semibold">{a.patientId?.name}</p>
-                <p className="text-slate-500">{a.slotId?.date}, {a.slotId?.start} | {a.status} | {a.paymentStatus}</p>{a.symptoms && <p className="text-slate-500">Symptoms: {a.symptoms}</p>}<PrescriptionForm a={a} reload={load} />
+                <p className="text-slate-500">{a.slotId?.date}, {a.slotId?.start} | {a.status} | {a.paymentStatus}</p>{a.symptoms && <p className="text-slate-500">Symptoms: {a.symptoms}</p>}<PrescriptionForm a={a} reload={load} /><AttendanceToggle a={a} reload={load} />
               </div>
               <div className="flex gap-2">
                 {["Pending", "Confirmed"].includes(a.status) && <button onClick={() => setStatus(a._id, "In-Progress")} className="rounded-lg border px-3 py-1">Start</button>}
@@ -88,6 +89,7 @@ export default function OperatorDashboard() {
     </section>
   );
 }
+
 
 
 

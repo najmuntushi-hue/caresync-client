@@ -33,3 +33,6 @@ Server repo: caresync-server
 
 ## Payment
 The server integrates the SSLCommerz sandbox. While the sandbox was unreachable, the app uses a built-in payment simulation page (clearly labelled) with the same success, fail and cancel flow, transaction ids and receipts.
+
+## Notes
+Doctor registration numbers (DEMO-xxxx), partner centers and feedback are sample data. Payment runs in sandbox simulation mode (PAYMENT_MODE=demo on the server) because the SSLCommerz sandbox was not reachable from the developer network; the real SSLCommerz code is in the server repo.
