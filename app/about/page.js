@@ -16,6 +16,13 @@ export default function About() {
           </div>
         ))}
       </div>
+          <h2 className="mb-4 mt-10 text-xl font-bold">Partner Medical Centers</h2>
+      <div className="grid gap-4 md:grid-cols-3">
+        {[["Heart Care Centre", "Dhaka"], ["NeuroLife Clinic", "Dhaka"], ["Happy Kids Clinic", "Sylhet"], ["Glow Skin Clinic", "Dhaka"], ["Bone and Joint Care", "Rajshahi"], ["Town Health Clinic", "Sirajganj"]].map(([n, c]) => (
+          <div key={n} className="rounded-xl border bg-white p-4 text-sm"><p className="font-semibold">{n}</p><p className="text-slate-500">{c} (sample partner)</p></div>
+        ))}
+      </div>
     </section>
   );
 }
+
